@@ -311,19 +311,28 @@ body::before {
   opacity: 0.25;
   pointer-events: none;
 }
-.tv-partners { position: relative; display: flex; align-items: center; gap: 4vh; }
-.tv-partners img { height: 4.4vh; width: auto; display: block; }
-.tv-partners img + img { height: 3.2vh; }
+/* Единица --p: 1vh на ТВ 16:9; на экранах уже она считается от ширины,
+   чтобы логотипы и статус матча всегда помещались в одну строку. */
+.tv-foot { --p: min(1vh, 0.5625vw); gap: calc(3 * var(--p)); padding: 0 calc(4.5 * var(--p)); }
+.tv-partners { position: relative; display: flex; align-items: center; gap: calc(3.6 * var(--p)); flex: none; }
+.tv-partners img { width: auto; display: block; flex: none; }
+.tv-partners .is-dept { height: calc(6 * var(--p)); }
+.tv-partners .is-mossport { height: calc(5.4 * var(--p)); margin-left: calc(-1.2 * var(--p)); }
+.tv-partners .is-mfp { height: calc(4.4 * var(--p)); }
+.tv-partners .is-fonbet { height: calc(3 * var(--p)); }
+.tv-partners .is-ligapro { height: calc(4.6 * var(--p)); }
+.tv-partners .is-padelclub { height: calc(4 * var(--p)); }
 .tv-status {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 2vh;
-  font: 600 3.3vh/1 var(--font-cond);
+  gap: calc(2 * var(--p));
+  white-space: nowrap;
+  font: 600 calc(3.3 * var(--p))/1 var(--font-cond);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.tv-flag { padding: 0.8vh 1.6vh; border-radius: 0.8vh; background: var(--white); color: var(--red); }
+.tv-flag { padding: calc(0.8 * var(--p)) calc(1.6 * var(--p)); border-radius: 0.8vh; background: var(--white); color: var(--red); }
 .tv-dot { width: 0.8vh; height: 0.8vh; border-radius: 50%; background: rgba(255, 255, 255, 0.6); }
 .tv-timer { font-variant-numeric: tabular-nums; }
 
