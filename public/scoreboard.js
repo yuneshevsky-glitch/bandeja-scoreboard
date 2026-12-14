@@ -335,7 +335,16 @@
       parts.push('<span class="tv-flag">Матч завершён</span>');
     }
 
-    footer.innerHTML = parts.join('<span class="tv-dot" aria-hidden="true"></span>');
+    var dot = '<span class="tv-dot" aria-hidden="true"></span>';
+    if (mode === 'stream') {
+      footer.innerHTML = parts.join(dot);
+    } else if (d.status === 'in_progress' && parts[0].indexOf('tv-flag') !== -1) {
+      // На ТВ флаг («Тай-брейк», «Ровно») стоит строкой выше сета и времени:
+      // так статус уже, и логотипам партнёров хватает места.
+      footer.innerHTML = parts[0] + '<div class="tv-status-line">' + parts.slice(1).join(dot) + '</div>';
+    } else {
+      footer.innerHTML = '<div class="tv-status-line">' + parts.join(dot) + '</div>';
+    }
 
     clearInterval(timerInterval);
     if (state.matchStartTime && d.status === 'in_progress') {
