@@ -52,6 +52,8 @@
       '      <img class="is-fonbet" src="brand/fonbet-white.svg" alt="FONBET">',
       '      <img class="is-ligapro" src="brand/ligapro-white.svg" alt="Лига Про">',
       '      <img class="is-padelclub" src="brand/padelclub-white.png" alt="Padel Club">',
+      '      <img class="is-nevasport" src="brand/nevasport-white.png" alt="Neva Sport">',
+      '      <img class="is-bullpadel" src="brand/bullpadel-white.png" alt="Bullpadel">',
       '    </div>',
       '    <div class="tv-status" id="sb-footer"></div>',
       '  </footer>',
