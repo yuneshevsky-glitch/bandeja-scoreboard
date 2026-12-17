@@ -44,7 +44,7 @@
       '    <section class="tv-team" id="sb-row-a"></section>',
       '    <section class="tv-team" id="sb-row-b"></section>',
       '  </main>',
-      '  <div class="tv-stats" id="sb-stats"></div>',
+      '  <div class="tv-stats hidden" id="sb-stats"></div>',
       '  <footer class="tv-foot">',
       '    <div class="tv-partners">',
       '      <img class="is-dept" src="brand/deptsport-white.svg" alt="Департамент спорта города Москвы">',
@@ -372,13 +372,17 @@
     return 'Брейк-пойнт';
   }
 
+  // Полосу статистики пока не показываем: у неё ещё нет оформления.
+  // Счётчики при этом продолжают копиться в движке. Включить – true.
+  var SHOW_STATS = false;
+
   // Полоса статистики под кортами. В режиме трансляции её нет: там важен
   // только счёт, а не разбор матча.
   function renderStats(d, state) {
     var el = document.getElementById('sb-stats');
     if (!el) return;
 
-    if (mode === 'stream' || d.status === 'waiting') {
+    if (!SHOW_STATS || mode === 'stream' || d.status === 'waiting') {
       el.innerHTML = '';
       el.classList.add('hidden');
       return;
