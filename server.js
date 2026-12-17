@@ -13,6 +13,12 @@ const STATE_FILE = path.join(DATA_DIR, 'state.json');
 const NUM_COURTS = 8;
 const MAX_HISTORY = 30;
 const SAVE_INTERVAL = 30000;
+// Отправка счёта в турнирный хаб (оттуда его берёт мини-эп BAL Final).
+// Без этих переменных табло работает как раньше, только локально.
+const HUB_LIVE_URL = process.env.HUB_LIVE_URL || '';
+const HUB_LIVE_TOKEN = process.env.HUB_LIVE_TOKEN || '';
+// Метка запуска: после перезапуска с чистым счётом хаб примет seq заново.
+const HUB_BOOT = Date.now();
 
 const app = express();
 const server = http.createServer(app);
@@ -119,7 +125,38 @@ function courtPayload(courtId) {
   };
 }
 
+// --- Счёт в хаб ---
+// Не чаще раза в секунду на корт; уходит последнее состояние. Если хаб
+// недоступен, повторяем через 5 секунд – счёт на табло от этого не зависит.
+const hubPush = {};
+function pushToHub(courtId) {
+  if (!HUB_LIVE_URL || !HUB_LIVE_TOKEN) return;
+  const slot = hubPush[courtId] || (hubPush[courtId] = { timer: null, busy: false });
+  if (slot.timer) return;
+  slot.timer = setTimeout(async () => {
+    slot.timer = null;
+    if (slot.busy) { pushToHub(courtId); return; }
+    slot.busy = true;
+    const court = courts[courtId];
+    try {
+      const res = await fetch(HUB_LIVE_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-live-token': HUB_LIVE_TOKEN },
+        body: JSON.stringify({ courtId: String(courtId), boot: HUB_BOOT, seq: court.seq || 0, state: court.matchState }),
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } catch (e) {
+      console.error(`Hub push court ${courtId}:`, e.message);
+      setTimeout(() => pushToHub(courtId), 5000);
+    } finally {
+      slot.busy = false;
+    }
+  }, 1000);
+}
+
 function broadcastCourt(courtId) {
+  pushToHub(courtId);
   const payload = courtPayload(courtId);
   io.to(`court-${courtId}`).emit('state-update', payload);
   io.emit('court-summary-update', {
@@ -401,6 +438,7 @@ io.on('connection', (socket) => {
       courts[i].seq = prevSeq[i];
       bumpSeq(i);
       io.to(`court-${i}`).emit('state-update', courtPayload(i));
+      pushToHub(i);
     }
     io.emit('all-courts-update', { courts: getAllCourtsSummary(), timestamp: Date.now() });
     socket.emit('action-ack', { success: true });
