@@ -81,6 +81,165 @@
     return base;
   }
 
+  // --- Статистика ---
+
+  // Счётчики живут прямо в состоянии матча: undo и сохранение в state.json
+  // работают с ними так же, как со счётом, без отдельного хранилища.
+  const STAT_FIELDS = [
+    'pointsWon',
+    'pointsLost',
+    'servePointsPlayed',
+    'servePointsWon',
+    'returnPointsPlayed',
+    'returnPointsWon',
+    'breakPointsPlayed',
+    'breaksMade',
+    'bestStreak',
+    'currentStreak'
+  ];
+
+  function emptyStats() {
+    var s = {};
+    for (var i = 0; i < STAT_FIELDS.length; i++) s[STAT_FIELDS[i]] = 0;
+    return s;
+  }
+
+  // Матчи, сохранённые до появления статистики, не должны падать.
+  function ensureStats(state) {
+    if (!state.stats || typeof state.stats !== 'object') state.stats = {};
+    ['A', 'B'].forEach(function (team) {
+      var current = state.stats[team];
+      if (!current || typeof current !== 'object') current = state.stats[team] = {};
+      for (var i = 0; i < STAT_FIELDS.length; i++) {
+        var key = STAT_FIELDS[i];
+        if (typeof current[key] !== 'number' || !isFinite(current[key])) current[key] = 0;
+      }
+    });
+    return state.stats;
+  }
+
+  function readStats(state) {
+    var raw = (state && state.stats) || {};
+    var out = {};
+    ['A', 'B'].forEach(function (team) {
+      var s = raw[team] || {};
+      var served = s.servePointsPlayed || 0;
+      var gained = s.servePointsWon || 0;
+      out[team] = {
+        pointsWon: s.pointsWon || 0,
+        pointsLost: s.pointsLost || 0,
+        servePointsPlayed: served,
+        servePointsWon: gained,
+        servePercent: served ? Math.round((gained / served) * 100) : 0,
+        returnPointsWon: s.returnPointsWon || 0,
+        breakPointsPlayed: s.breakPointsPlayed || 0,
+        breaksMade: s.breaksMade || 0,
+        bestStreak: s.bestStreak || 0
+      };
+    });
+    return out;
+  }
+
+  // Одно разыгранное очко: кто подал, кто взял, был ли на нём брейк-пойнт.
+  function recordPoint(state, winner, context) {
+    var stats = ensureStats(state);
+    var loser = winner === 'A' ? 'B' : 'A';
+    var w = stats[winner];
+    var l = stats[loser];
+
+    w.pointsWon++;
+    l.pointsLost++;
+
+    if (context.server === winner) {
+      w.servePointsPlayed++;
+      w.servePointsWon++;
+      l.returnPointsPlayed++;
+    } else {
+      w.returnPointsPlayed++;
+      w.returnPointsWon++;
+      l.servePointsPlayed++;
+    }
+
+    w.currentStreak++;
+    l.currentStreak = 0;
+    if (w.currentStreak > w.bestStreak) w.bestStreak = w.currentStreak;
+
+    if (context.moment && context.moment.type === 'breakPoint') {
+      var receiver = context.moment.team;
+      stats[receiver].breakPointsPlayed++;
+      if (winner === receiver) stats[receiver].breaksMade++;
+    }
+  }
+
+  // --- Ключевые моменты ---
+
+  // Может ли команда взять гейм следующим очком.
+  function canWinGameOnPoint(state, team) {
+    var other = team === 'A' ? 'B' : 'A';
+    var mine = state['point' + team];
+    var theirs = state['point' + other];
+
+    if (state.isTiebreak || state.isSuperTiebreak) {
+      var tbTo = state.isSuperTiebreak ? 10 : state.config.tiebreakTo;
+      return mine + 1 >= tbTo && mine + 1 - theirs >= 2;
+    }
+
+    if (state.isAdvantage === team) return true;
+    if (mine === 40 && theirs === 40) return state.config.deuceMode === 'golden';
+    return mine === 40 && theirs < 40;
+  }
+
+  // Выигрыш текущего гейма закрывает сет?
+  function wouldWinSetOnGame(state, team) {
+    if (state.isTiebreak || state.isSuperTiebreak) return true;
+    var currentSet = state.sets[state.currentSetIndex];
+    if (!currentSet) return false;
+    var games = (team === 'A' ? currentSet.gamesA : currentSet.gamesB) + 1;
+    var other = team === 'A' ? currentSet.gamesB : currentSet.gamesA;
+    return games >= state.config.gamesPerSet && games - other >= 2;
+  }
+
+  // Самое значимое, что сейчас на кону. Приоритет: матч > сет > золотое очко > брейк.
+  // Возвращает { type, team } или null. team === null только у золотого очка,
+  // которое разыгрывают обе пары.
+  function getKeyMoment(state) {
+    if (!state || state.status !== 'in_progress') return null;
+    if (!state.config || !state.sets || !state.sets[state.currentSetIndex]) return null;
+
+    var TEAMS = ['A', 'B'];
+    var i, team;
+
+    for (i = 0; i < TEAMS.length; i++) {
+      team = TEAMS[i];
+      if (canWinGameOnPoint(state, team) &&
+          wouldWinSetOnGame(state, team) &&
+          (state['setsWon' + team] + 1) >= state.config.setsToWin) {
+        return { type: 'matchPoint', team: team };
+      }
+    }
+
+    for (i = 0; i < TEAMS.length; i++) {
+      team = TEAMS[i];
+      if (canWinGameOnPoint(state, team) && wouldWinSetOnGame(state, team)) {
+        return { type: 'setPoint', team: team };
+      }
+    }
+
+    if (!state.isTiebreak && !state.isSuperTiebreak &&
+        state.pointA === 40 && state.pointB === 40 &&
+        state.config.deuceMode === 'golden') {
+      return { type: 'goldenPoint', team: null };
+    }
+
+    // В тай-брейке подача переходит каждые два очка, «брейк» там не считается.
+    if (!state.isTiebreak && !state.isSuperTiebreak) {
+      var receiver = state.server === 'A' ? 'B' : 'A';
+      if (canWinGameOnPoint(state, receiver)) return { type: 'breakPoint', team: receiver };
+    }
+
+    return null;
+  }
+
   function createMatch(settings) {
     settings = settings || {};
     var format = settings.format || 'A';
@@ -91,6 +250,7 @@
       status: 'waiting',
       format: format,
       config: config,
+      stats: { A: emptyStats(), B: emptyStats() },
       teamA: settings.teamA || 'Пара A',
       teamB: settings.teamB || 'Пара B',
       server: settings.server || 'A',
@@ -146,14 +306,21 @@
     }
 
     var other = team === 'A' ? 'B' : 'A';
+    // Контекст снимаем до начисления: подача и ключевой момент относятся
+    // к разыгранному очку, а не к счёту, который получится после него.
+    var context = { server: state.server, moment: getKeyMoment(state) };
+    var next;
 
     if (state.isSuperTiebreak) {
-      return scoreSuperTiebreakPoint(state, team, other);
+      next = scoreSuperTiebreakPoint(state, team, other);
+    } else if (state.isTiebreak) {
+      next = scoreTiebreakPoint(state, team, other);
+    } else {
+      next = scoreNormalPoint(state, team, other);
     }
-    if (state.isTiebreak) {
-      return scoreTiebreakPoint(state, team, other);
-    }
-    return scoreNormalPoint(state, team, other);
+
+    recordPoint(next, team, context);
+    return next;
   }
 
   function scoreNormalPoint(state, team, other) {
@@ -358,7 +525,9 @@
       sets: [],
       matchStartTime: state.matchStartTime,
       matchEndTime: state.matchEndTime,
-      lastEvent: state.lastEvent
+      lastEvent: state.lastEvent,
+      keyMoment: getKeyMoment(state),
+      stats: readStats(state)
     };
 
     for (var i = 0; i < state.sets.length; i++) {

@@ -20,5 +20,11 @@ if [ ! -d "node_modules" ]; then
   npm install
 fi
 
+# Настройки из .env (в git не попадает): HUB_LIVE_URL, HUB_LIVE_TOKEN, ADMIN_PIN
+if [ -f .env ]; then
+  set -a; . ./.env; set +a
+  [ -n "$HUB_LIVE_URL" ] && echo "📡 Счёт отправляется в хаб: $HUB_LIVE_URL"
+fi
+
 # Запуск сервера
 npm start

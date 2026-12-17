@@ -44,6 +44,7 @@
       '    <section class="tv-team" id="sb-row-a"></section>',
       '    <section class="tv-team" id="sb-row-b"></section>',
       '  </main>',
+      '  <div class="tv-stats hidden" id="sb-stats"></div>',
       '  <footer class="tv-foot">',
       '    <div class="tv-partners">',
       '      <img class="is-dept" src="brand/deptsport-white.svg" alt="Департамент спорта города Москвы">',
@@ -166,6 +167,7 @@
     row('sb-row-a', d, state, 'A', numSets);
     row('sb-row-b', d, state, 'B', numSets);
     renderFooter(d, state);
+    renderStats(d, state);
     // Заставка конца матча не должна пережить начало нового.
     if (d.status !== 'finished') hideOverlay();
     if (animate) {
@@ -188,6 +190,7 @@
       '    </div>',
       '  </div>',
       '  <div class="obs-status" id="sb-footer"></div>',
+      '  <div class="obs-stats hidden" id="sb-stats"></div>',
       '</div>'
     ].join('\n');
   }
@@ -322,8 +325,15 @@
 
     var parts = [];
 
+    var moment = d.keyMoment;
+    var momentTeam = moment && moment.team ? (moment.team === 'A' ? d.teamA : d.teamB) : null;
+
     if (d.status === 'in_progress') {
-      if (d.isSuperTiebreak) parts.push('<span class="tv-flag">Супер-тай-брейк</span>');
+      if (moment) {
+        parts.push('<span class="tv-flag tv-flag-moment' + (moment.type === 'matchPoint' ? ' is-hot' : '') + '">' +
+          escHtml(momentLabel(moment)) + '</span>');
+        if (momentTeam) parts.push('<span class="tv-moment-team">' + escHtml(momentTeam) + '</span>');
+      } else if (d.isSuperTiebreak) parts.push('<span class="tv-flag">Супер-тай-брейк</span>');
       else if (d.isTiebreak) parts.push('<span class="tv-flag">Тай-брейк</span>');
       else if (d.isDeuce) parts.push('<span class="tv-flag">Ровно</span>');
 
@@ -353,6 +363,59 @@
         updateTimer(state.matchStartTime);
       }, 1000);
     }
+  }
+
+  function momentLabel(moment) {
+    if (moment.type === 'matchPoint') return 'Матч-пойнт';
+    if (moment.type === 'setPoint') return 'Сет-пойнт';
+    if (moment.type === 'goldenPoint') return 'Решающее очко';
+    return 'Брейк-пойнт';
+  }
+
+  // Полосу статистики пока не показываем: у неё ещё нет оформления.
+  // Счётчики при этом продолжают копиться в движке. Включить – true.
+  var SHOW_STATS = false;
+
+  // Полоса статистики под кортами. В режиме трансляции её нет: там важен
+  // только счёт, а не разбор матча.
+  function renderStats(d, state) {
+    var el = document.getElementById('sb-stats');
+    if (!el) return;
+
+    if (!SHOW_STATS || mode === 'stream' || d.status === 'waiting') {
+      el.innerHTML = '';
+      el.classList.add('hidden');
+      return;
+    }
+
+    var s = d.stats || {};
+    var sa = s.A || {};
+    var sb = s.B || {};
+
+    var isStream = mode === 'stream';
+    var items = isStream
+      ? [
+          ['Подача', sa.servePercent + '%', sb.servePercent + '%'],
+          ['Брейки', sa.breaksMade, sb.breaksMade]
+        ]
+      : [
+          ['Очки', sa.pointsWon, sb.pointsWon],
+          ['На подаче', sa.servePercent + '%', sb.servePercent + '%'],
+          ['Брейк-пойнты', sa.breaksMade + '/' + sa.breakPointsPlayed, sb.breaksMade + '/' + sb.breakPointsPlayed],
+          ['Серия', sa.bestStreak, sb.bestStreak]
+        ];
+
+    var html = isStream ? '' : '<span class="tv-stats-title">Статистика</span>';
+    items.forEach(function (item) {
+      html += '<span class="tv-stat">' +
+        '<b class="tv-stat-a">' + escHtml(String(item[1])) + '</b>' +
+        '<span class="tv-stat-label">' + escHtml(item[0]) + '</span>' +
+        '<b class="tv-stat-b">' + escHtml(String(item[2])) + '</b>' +
+        '</span>';
+    });
+
+    el.innerHTML = html;
+    el.classList.remove('hidden');
   }
 
   function updateTimer(startTime) {
