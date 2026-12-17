@@ -47,8 +47,14 @@
       '  <div class="tv-stats" id="sb-stats"></div>',
       '  <footer class="tv-foot">',
       '    <div class="tv-partners">',
-      '      <img src="brand/mfp-white.svg" alt="МФП">',
-      '      <img src="brand/fonbet-white.svg" alt="FONBET">',
+      '      <img class="is-dept" src="brand/deptsport-white.svg" alt="Департамент спорта города Москвы">',
+      '      <img class="is-mossport" src="brand/mossport-white.svg" alt="Московский спорт">',
+      '      <img class="is-mfp" src="brand/mfp-white.svg" alt="МФП">',
+      '      <img class="is-fonbet" src="brand/fonbet-white.svg" alt="FONBET">',
+      '      <img class="is-ligapro" src="brand/ligapro-white.svg" alt="Лига Про">',
+      '      <img class="is-padelclub" src="brand/padelclub-white.png" alt="Padel Club">',
+      '      <img class="is-nevasport" src="brand/nevasport-white.png" alt="Neva Sport">',
+      '      <img class="is-bullpadel" src="brand/bullpadel-white.png" alt="Bullpadel">',
       '    </div>',
       '    <div class="tv-status" id="sb-footer"></div>',
       '  </footer>',
@@ -339,7 +345,16 @@
       parts.push('<span class="tv-flag">Матч завершён</span>');
     }
 
-    footer.innerHTML = parts.join('<span class="tv-dot" aria-hidden="true"></span>');
+    var dot = '<span class="tv-dot" aria-hidden="true"></span>';
+    if (mode === 'stream') {
+      footer.innerHTML = parts.join(dot);
+    } else if (d.status === 'in_progress' && parts[0].indexOf('tv-flag') !== -1) {
+      // На ТВ флаг («Тай-брейк», «Ровно») стоит строкой выше сета и времени:
+      // так статус уже, и логотипам партнёров хватает места.
+      footer.innerHTML = parts[0] + '<div class="tv-status-line">' + parts.slice(1).join(dot) + '</div>';
+    } else {
+      footer.innerHTML = '<div class="tv-status-line">' + parts.join(dot) + '</div>';
+    }
 
     clearInterval(timerInterval);
     if (state.matchStartTime && d.status === 'in_progress') {

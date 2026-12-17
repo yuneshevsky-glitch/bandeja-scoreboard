@@ -17,6 +17,10 @@ Server starts at **http://localhost:3000**
 |-------------|---------|----------------------|
 | `PORT`      | `3000`  | Server port          |
 | `ADMIN_PIN` | `1234`  | Admin panel PIN code |
+| `HUB_LIVE_URL` | – | Куда отправлять счёт: `https://bandeja-hub.vercel.app/api/final-2026/live` |
+| `HUB_LIVE_TOKEN` | – | Ключ для хаба (тот же, что `SCOREBOARD_LIVE_TOKEN` в Vercel) |
+
+Если `HUB_LIVE_URL` и `HUB_LIVE_TOKEN` заданы, табло после каждого действия судьи отправляет счёт корта в турнирный хаб. Оттуда его забирает мини-эп BAL Final. Без интернета табло работает как обычно, отправка повторится, когда связь вернётся.
 
 ## Usage
 
