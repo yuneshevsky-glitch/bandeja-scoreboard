@@ -26,7 +26,7 @@
     if (courtMatch) {
       var courtId = parseInt(courtMatch[1]);
       var mode = courtMatch[2];
-      if (courtId < 1 || courtId > 8) {
+      if (courtId < 1 || courtId > 10) {
         location.hash = '#/';
         return;
       }
@@ -184,7 +184,7 @@
     var clients = health.clients || {};
     var html = '';
 
-    for (var i = 1; i <= 8; i++) {
+    for (var i = 1; i <= 10; i++) {
       var court = courts[i];
       var state = court ? court.matchState : null;
       var status = state ? state.status : 'waiting';
