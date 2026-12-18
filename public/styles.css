@@ -597,6 +597,17 @@ body::before {
 .dashboard.is-vip .court-team-row + .court-team-row { padding-top: 1.4vh; border-top: 1px solid var(--line); }
 .dashboard.is-vip .court-team-sets { flex: none; gap: 0.45vw; font-size: 4.2vh; }
 .dashboard.is-vip .court-team-point { min-width: 2.6vw; padding: 0.3vh 0.3vw; }
+/* QR-коды трансляций: на ТВ 16:9 – в шапке, на экране в 4 колонки – в пустых ячейках третьего ряда */
+.vip-qrs { display: flex; align-items: center; gap: 2.4vw; margin-left: auto; margin-right: 1.5vw; }
+.vip-qr { display: flex; align-items: center; gap: 0.9vw; }
+.vip-qr img { width: 12vh; height: 12vh; padding: 0.7vh; border-radius: 8px; background: var(--white); box-shadow: var(--shadow); }
+.vip-qr-title { font: 900 2.6vh/1 var(--font-xcond); text-transform: uppercase; }
+.vip-qr-sub { margin-top: 0.6vh; font: 600 1.7vh/1 var(--font-cond); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.vip-qr-card { display: none; }
+.dashboard.is-vip .vip-qr-card { align-items: center; justify-content: center; border-top-color: var(--ink); }
+.vip-qr-card .vip-qr { flex-direction: column; text-align: center; gap: 1.2vh; }
+.vip-qr-card .vip-qr img { width: 17vh; height: 17vh; box-shadow: none; padding: 0; }
+
 /* Узкий экран или не 16:9 (планшет, ноутбук) – 4 колонки в 3 ряда, иначе фамилии не помещаются */
 @media (max-width: 1500px), (max-aspect-ratio: 17/10) {
   .dashboard.is-vip .courts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2vh 0.9vw; }
@@ -606,6 +617,8 @@ body::before {
   .dashboard.is-vip .court-number { font-size: 3vh; }
   .dashboard.is-vip .court-team-name { font-size: 2.8vh; }
   .dashboard.is-vip .court-team-sets { font-size: 3.6vh; }
+  .dashboard.is-vip .vip-qrs-header { display: none; }
+  .dashboard.is-vip .vip-qr-card { display: flex; }
 }
 @media (max-width: 700px) { .dashboard.is-vip .courts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; } }
 
