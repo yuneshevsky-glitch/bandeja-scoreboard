@@ -31,8 +31,9 @@
   Players.surname = function (p) { return p && p.surname ? p.surname : ''; };
 
   // Подпись в списке выбора: у фото без фамилии показываем исходный файл.
+  // Финалисты BAL помечены «(BAL)», чтобы судье было проще найти их в списке.
   Players.optionLabel = function (p) {
-    if (p.surname) return p.surname + (p.name ? ' ' + p.name : '') + variantSuffix(p);
+    if (p.surname) return p.surname + (p.name ? ' ' + p.name : '') + (p.bal ? ' (BAL)' : '') + variantSuffix(p);
     return 'Без фамилии · ' + p.source.split('/').pop().replace(/\.png$/i, '');
   };
 
