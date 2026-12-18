@@ -38,7 +38,7 @@
   };
 
   function variantSuffix(p) {
-    var same = Players.list.filter(function (x) { return x.surname === p.surname && x.gender === p.gender; });
+    var same = Players.list.filter(function (x) { return x.surname === p.surname && x.gender === p.gender && (x.name || '') === (p.name || ''); });
     if (same.length < 2) return '';
     return ' · фото ' + (same.indexOf(p) + 1);
   }
