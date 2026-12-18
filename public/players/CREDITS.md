@@ -9,7 +9,6 @@
 | m-vasin.jpg | Виктор Васин | [Viktor_Vasin_2021.jpg](https://commons.wikimedia.org/wiki/File:Viktor_Vasin_2021.jpg) | Антон Зайцев | CC BY-SA 3.0 |
 | m-kortava-dm.jpg | Дмитрий Кортава | [Dmitri_Kortava.jpg](https://commons.wikimedia.org/wiki/File:Dmitri_Kortava.jpg) | Едим спорт | CC BY 3.0 |
 | m-shchennikov.jpg | Георгий Щенников | [Georgi_Shchennikov_2014.jpg](https://commons.wikimedia.org/wiki/File:Georgi_Shchennikov_2014.jpg) | Дмитрий Садовников | CC BY-SA 3.0 |
-| m-gabulov.jpg | Владимир Габулов | [Dinamo-Terek_(3).jpg](https://commons.wikimedia.org/wiki/File:Dinamo-Terek_(3).jpg) | Екатерина Лаут | CC BY-SA 3.0 |
 | m-shatov.jpg | Олег Шатов | [Oleg_Shatov_2022.jpg](https://commons.wikimedia.org/wiki/File:Oleg_Shatov_2022.jpg) | Кирилл Венедиктов | CC BY-SA 3.0 |
 
 ## Заглушка для игроков без фото
@@ -19,3 +18,4 @@
 ## Фото от организатора
 
 `m-gazinskiy.jpg` – Юрий Газинский, фото прислал организатор.
+`m-gabulov.jpg` – Владимир Габулов, фото прислал организатор.
