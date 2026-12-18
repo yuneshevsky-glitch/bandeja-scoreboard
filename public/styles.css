@@ -766,3 +766,79 @@ body.is-stream::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* =====================================================================
+   ВИП-зона: красный фон, белые карточки и тихий снег
+   Снег – только CSS (повторяющиеся градиенты, сдвиг через transform):
+   без картинок, скриптов и сети, анимацию считает видеокарта.
+   ===================================================================== */
+
+.dashboard.is-vip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    var(--grain),
+    radial-gradient(120% 90% at 50% 0%, #C8161B 0%, var(--red) 45%, var(--red-deep) 100%);
+  background-blend-mode: soft-light, normal;
+}
+.dashboard.is-vip > * { position: relative; z-index: 1; }
+
+/* Логотип и заголовок – на белой плашке */
+.dashboard.is-vip .dashboard-title { padding: 1vh 1.3vw 1vh 1vw; border-radius: 14px; background: var(--white); box-shadow: 0 6px 18px rgba(60, 0, 0, 0.25); }
+
+/* QR в шапке (ТВ 16:9) – тоже на белой плашке */
+.dashboard.is-vip .vip-qrs-header .vip-qr { padding: 0.8vh 1.2vw 0.8vh 0.8vh; border-radius: 14px; background: var(--white); box-shadow: 0 6px 18px rgba(60, 0, 0, 0.25); }
+.dashboard.is-vip .vip-qrs-header .vip-qr img { box-shadow: none; padding: 0; }
+
+/* Карточки на красном: тень глубже, полоса «идёт» – тёмная, чтобы не сливалась с фоном */
+.dashboard.is-vip .court-card { border-top-color: var(--white); box-shadow: 0 10px 26px rgba(60, 0, 0, 0.28); }
+.dashboard.is-vip .court-card.status-in_progress { border-top-color: var(--ink); }
+.dashboard.is-vip .vip-qr-card { border-top-color: var(--white); }
+
+/* Переключатель на красном фоне */
+.dashboard.is-vip .vip-toggle { color: var(--white); }
+.dashboard.is-vip .vip-toggle input:checked + .vip-track { background: rgba(255, 255, 255, 0.45); }
+
+/* Снег: два слоя хлопьев разного размера и скорости */
+.dashboard.is-vip::before,
+.dashboard.is-vip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+.dashboard.is-vip::before {
+  top: -240px;
+  bottom: 0;
+  background-image:
+    radial-gradient(3px 3px at 30px 40px, rgba(255, 255, 255, 0.9) 50%, transparent 55%),
+    radial-gradient(2.5px 2.5px at 120px 160px, rgba(255, 255, 255, 0.75) 50%, transparent 55%),
+    radial-gradient(3px 3px at 190px 90px, rgba(255, 255, 255, 0.8) 50%, transparent 55%),
+    radial-gradient(2.5px 2.5px at 80px 210px, rgba(255, 255, 255, 0.7) 50%, transparent 55%),
+    radial-gradient(2px 2px at 220px 20px, rgba(255, 255, 255, 0.65) 50%, transparent 55%),
+    radial-gradient(2px 2px at 150px 120px, rgba(255, 255, 255, 0.6) 50%, transparent 55%);
+  background-size: 240px 240px;
+  animation: vip-snow-small 14s linear infinite;
+}
+.dashboard.is-vip::after {
+  top: -420px;
+  bottom: 0;
+  background-image:
+    radial-gradient(6px 6px at 60px 80px, rgba(255, 255, 255, 0.85) 45%, transparent 60%),
+    radial-gradient(5px 5px at 300px 260px, rgba(255, 255, 255, 0.7) 45%, transparent 60%),
+    radial-gradient(7px 7px at 210px 360px, rgba(255, 255, 255, 0.6) 45%, transparent 60%),
+    radial-gradient(5px 5px at 380px 120px, rgba(255, 255, 255, 0.7) 45%, transparent 60%);
+  background-size: 420px 420px;
+  animation: vip-snow-big 26s linear infinite;
+}
+@keyframes vip-snow-small { to { transform: translate3d(0, 240px, 0); } }
+@keyframes vip-snow-big { to { transform: translate3d(-420px, 420px, 0); } }
+.dashboard.is-vip::after { left: 0; right: -420px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard.is-vip::before, .dashboard.is-vip::after { animation: none; }
+}
