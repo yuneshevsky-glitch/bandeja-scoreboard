@@ -455,7 +455,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Павел"
  },
  {
   "id": "m-bal-kalinin",
@@ -463,7 +464,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Михаил"
  },
  {
   "id": "m-vilenkin",
@@ -489,7 +491,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Александр"
  },
  {
   "id": "m-bal-kuznetsov",
@@ -497,7 +500,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Влад"
  },
  {
   "id": "m-kochkanyan",
@@ -523,7 +527,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Анатолий"
  },
  {
   "id": "m-bal-stepanov",
@@ -531,7 +536,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Степан"
  },
  {
   "id": "m-bal-andreev",
@@ -539,7 +545,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Петр"
  },
  {
   "id": "m-bal-korolchuk",
@@ -547,7 +554,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Константин"
  },
  {
   "id": "m-pivovarov",
@@ -573,7 +581,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Никита"
  },
  {
   "id": "m-bal-sultanovich",
@@ -581,7 +590,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Игорь"
  },
  {
   "id": "m-dushko",
@@ -634,7 +644,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Сергей"
  },
  {
   "id": "m-bal-kudertsev",
@@ -642,7 +653,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Дмитрий"
  },
  {
   "id": "m-bal-zebelyan",
@@ -650,7 +662,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Роберт"
  },
  {
   "id": "m-bal-dzhanaev",
@@ -667,7 +680,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Ян"
  },
  {
   "id": "f-doguzova",
@@ -684,7 +698,8 @@
   "gender": "m",
   "photo": "players/m-alborov.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Алан"
  },
  {
   "id": "m-poletavkin",
@@ -728,7 +743,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Антон"
  },
  {
   "id": "m-bal-zakharyaev",
@@ -736,7 +752,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Альфред"
  },
  {
   "id": "m-balavadze",
@@ -753,7 +770,8 @@
   "gender": "m",
   "photo": "players/m-snesarev.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Алексей"
  },
  {
   "id": "m-bal-mukharmetov",
@@ -761,7 +779,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Рамиль"
  },
  {
   "id": "m-bal-gazinskiy",
@@ -787,7 +806,7 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "name": "Дав.",
+  "name": "Давид",
   "bal": true
  },
  {
@@ -802,9 +821,10 @@
   "id": "m-bal-schennikov",
   "surname": "Щенников",
   "gender": "m",
-  "photo": "players/povar.jpg",
+  "photo": "players/m-shchennikov.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Георгий"
  },
  {
   "id": "m-bal-biryukov",
@@ -812,7 +832,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Василий"
  },
  {
   "id": "m-bal-topchishvili",
@@ -820,7 +841,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Георгий"
  },
  {
   "id": "m-baranchuk-ar",
@@ -837,7 +859,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Михаил"
  },
  {
   "id": "m-politikov",
@@ -863,7 +886,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Антон"
  },
  {
   "id": "m-bal-baranchuk-al",
@@ -871,7 +895,7 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "name": "Ал.",
+  "name": "Александр",
   "bal": true
  },
  {
@@ -880,7 +904,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Савелий"
  },
  {
   "id": "m-bal-kochoyan",
@@ -888,7 +913,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Оганес"
  },
  {
   "id": "m-bal-tyurin",
@@ -896,7 +922,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Илья"
  },
  {
   "id": "m-bal-kutuzov",
@@ -904,23 +931,26 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Евгений"
  },
  {
   "id": "m-bal-gabulov",
   "surname": "Габулов",
   "gender": "m",
-  "photo": "players/povar.jpg",
+  "photo": "players/m-gabulov.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Владимир"
  },
  {
   "id": "m-bal-shatov",
   "surname": "Шатов",
   "gender": "m",
-  "photo": "players/povar.jpg",
+  "photo": "players/m-shatov.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Олег"
  },
  {
   "id": "m-bal-leontev",
@@ -928,7 +958,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Дмитрий"
  },
  {
   "id": "m-bal-koptelov",
@@ -936,7 +967,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Матвей"
  },
  {
   "id": "m-bal-kozlov",
@@ -944,7 +976,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Денис"
  },
  {
   "id": "m-bal-rusov",
@@ -952,7 +985,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Кирилл"
  },
  {
   "id": "m-bal-pavlov",
@@ -960,7 +994,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Владислав"
  },
  {
   "id": "m-bal-gudoshnikov",
@@ -968,7 +1003,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Владислав"
  },
  {
   "id": "m-bal-shkarin",
@@ -976,7 +1012,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Антон"
  },
  {
   "id": "m-bal-polschikov",
@@ -984,7 +1021,8 @@
   "gender": "m",
   "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
-  "bal": true
+  "bal": true,
+  "name": "Никита"
  },
  {
   "id": "m-vasin",
