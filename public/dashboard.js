@@ -62,6 +62,7 @@
       html += renderCard(i, state);
     }
     grid.innerHTML = html;
+    if (isVip()) fitNames(grid);
 
     grid.querySelectorAll('.court-card').forEach(function (card) {
       var courtId = card.dataset.court;
@@ -130,6 +131,28 @@
   }
 
   function isVip() { return location.hash === '#/vip'; }
+
+  // ВИП-режим: длинная фамилия уменьшается, пока не поместится в карточку целиком.
+  function fitNames(grid) {
+    grid.querySelectorAll('.court-player').forEach(function (el) {
+      el.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      var min = size * 0.5;
+      while (el.scrollWidth > el.clientWidth + 1 && size > min) {
+        size *= 0.94;
+        el.style.fontSize = size + 'px';
+      }
+    });
+  }
+
+  var fitTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(function () {
+      var grid = document.getElementById('courts-grid');
+      if (grid && isVip()) fitNames(grid);
+    }, 150);
+  });
 
   // В ВИП-режиме каждый игрок пары – на своей строке, чтобы фамилии не обрезались.
   function teamHtml(name) {
