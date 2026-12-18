@@ -47,9 +47,6 @@ function withPlayers(state, source) {
   next.playersA = Array.isArray(src.playersA) ? src.playersA.slice(0, 2) : (next.playersA || [null, null]);
   next.playersB = Array.isArray(src.playersB) ? src.playersB.slice(0, 2) : (next.playersB || [null, null]);
   next.servingPlayer = src.servingPlayer || next.servingPlayer || { A: 0, B: 0 };
-  // Матч из расписания финала, выбранный в пульте: хаб пишет результат прямо в него.
-  if (src.hub !== undefined) next.hub = src.hub && typeof src.hub.matchId === 'string' ? { matchId: src.hub.matchId.slice(0, 16) } : null;
-  else if (next.hub === undefined) next.hub = null;
   return next;
 }
 
@@ -263,42 +260,6 @@ app.get('/links', (req, res) => {
   <p class="note">Скопируйте и отправьте судье прямую ссылку на его корт из таблицы выше. Или откройте админ-панель и покажите QR-код судье, чтобы он отсканировал камерой телефона.</p>
 </body>
 </html>`);
-});
-
-// --- Матчи BAL по кортам из хаба (для выбора матча в пульте) ---
-// Пульт берёт их у табло, а не у хаба напрямую: так нет проблем с CORS,
-// а при недоступном хабе судья видит последний полученный список.
-const HUB_COURTS_URL = process.env.HUB_COURTS_URL ||
-  (HUB_LIVE_URL ? HUB_LIVE_URL.replace(/\/live\/?$/, '/courts') : 'https://bandeja-hub.vercel.app/api/final-2026/courts');
-const balCache = { at: 0, body: null, pending: null };
-
-async function loadBalMatches() {
-  if (balCache.body && Date.now() - balCache.at < 15000) return balCache.body;
-  if (!balCache.pending) {
-    balCache.pending = (async () => {
-      try {
-        const res = await fetch(HUB_COURTS_URL, { signal: AbortSignal.timeout(8000) });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const body = await res.json();
-        if (!Array.isArray(body.matches)) throw new Error('bad body');
-        balCache.body = { matches: body.matches, updatedAt: body.updatedAt || null };
-        balCache.at = Date.now();
-      } catch (e) {
-        console.error('Hub courts:', e.message);
-      } finally {
-        balCache.pending = null;
-      }
-    })();
-  }
-  await balCache.pending;
-  return balCache.body;
-}
-
-app.get('/api/bal-matches', async (req, res) => {
-  res.set('Cache-Control', 'no-store');
-  const body = await loadBalMatches();
-  if (!body) return res.status(503).json({ error: 'hub_unavailable', matches: [] });
-  res.json({ ...body, stale: Date.now() - balCache.at > 15000 });
 });
 
 app.get('/health', (req, res) => {
