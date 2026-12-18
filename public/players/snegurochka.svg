@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960">
+  <!-- Заглушка для игрока без фото: Снегурочка. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a5d8f"/>
+      <stop offset="1" stop-color="#10263f"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f29a9a" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#f29a9a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="960" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".55">
+    <circle cx="90" cy="120" r="6"/><circle cx="630" cy="90" r="5"/><circle cx="620" cy="330" r="4"/>
+    <circle cx="100" cy="420" r="4"/><circle cx="650" cy="560" r="6"/><circle cx="60" cy="660" r="5"/>
+    <circle cx="230" cy="70" r="3"/><circle cx="480" cy="170" r="3"/>
+  </g>
+  <!-- коса -->
+  <path d="M470 430 C540 520 520 640 560 760" stroke="#e6c27a" stroke-width="44" fill="none" stroke-linecap="round"/>
+  <path d="M478 470 l34 18 M492 540 l36 14 M504 610 l38 10 M520 680 l38 8" stroke="#c9a35a" stroke-width="8" stroke-linecap="round"/>
+  <!-- шубка -->
+  <path d="M110 960 C130 770 230 700 360 700 C490 700 590 770 610 960 Z" fill="#3f8fd0"/>
+  <path d="M110 960 C130 770 230 700 360 700 C490 700 590 770 610 960" fill="none" stroke="#fff" stroke-width="22"/>
+  <path d="M345 705 h30 v255 h-30 Z" fill="#fff"/>
+  <!-- шея и лицо -->
+  <rect x="320" y="560" width="80" height="150" rx="30" fill="#f6d8c6"/>
+  <ellipse cx="360" cy="450" rx="128" ry="140" fill="#f8dccb"/>
+  <path d="M240 420 C240 300 300 270 360 270 C420 270 480 300 480 420 C450 360 400 345 360 345 C320 345 270 360 240 420 Z" fill="#e6c27a"/>
+  <ellipse cx="292" cy="500" rx="34" ry="24" fill="url(#cheek)"/>
+  <ellipse cx="428" cy="500" rx="34" ry="24" fill="url(#cheek)"/>
+  <path d="M302 455 q18 -16 36 0 M382 455 q18 -16 36 0" stroke="#2c2a3a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M338 530 q22 18 44 0" stroke="#c4505a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- кокошник -->
+  <path d="M218 330 C230 190 300 130 360 130 C420 130 490 190 502 330 C440 300 280 300 218 330 Z" fill="#3f8fd0"/>
+  <path d="M218 330 C280 300 440 300 502 330" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <g fill="#fff">
+    <path d="M360 170 l12 26 26 12 -26 12 -12 26 -12 -26 -26 -12 26 -12 Z"/>
+    <circle cx="290" cy="250" r="9"/><circle cx="430" cy="250" r="9"/><circle cx="260" cy="295" r="7"/><circle cx="460" cy="295" r="7"/>
+  </g>
+</svg>

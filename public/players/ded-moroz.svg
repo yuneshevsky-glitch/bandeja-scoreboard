@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960">
+  <!-- Заглушка для игрока без фото: Дед Мороз. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3b6b"/>
+      <stop offset="1" stop-color="#0c1a33"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f08a7e" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#f08a7e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="960" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".55">
+    <circle cx="80" cy="110" r="6"/><circle cx="640" cy="80" r="5"/><circle cx="600" cy="300" r="4"/>
+    <circle cx="120" cy="380" r="4"/><circle cx="660" cy="520" r="6"/><circle cx="50" cy="620" r="5"/>
+    <circle cx="210" cy="60" r="3"/><circle cx="500" cy="160" r="3"/>
+  </g>
+  <!-- шуба -->
+  <path d="M90 960 C110 760 220 690 360 690 C500 690 610 760 630 960 Z" fill="#c8102e"/>
+  <path d="M330 700 h60 v260 h-60 Z" fill="#fff"/>
+  <!-- борода -->
+  <path d="M190 470 C180 640 260 800 360 830 C460 800 540 640 530 470 C470 520 250 520 190 470 Z" fill="#fff"/>
+  <path d="M250 560 C270 690 320 760 360 780 M470 560 C450 690 400 760 360 780" stroke="#dfe6ee" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- лицо -->
+  <ellipse cx="360" cy="440" rx="140" ry="135" fill="#f6d3bd"/>
+  <ellipse cx="290" cy="475" rx="38" ry="28" fill="url(#cheek)"/>
+  <ellipse cx="430" cy="475" rx="38" ry="28" fill="url(#cheek)"/>
+  <path d="M300 420 q18 -16 36 0 M384 420 q18 -16 36 0" stroke="#3a2a22" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <ellipse cx="360" cy="468" rx="30" ry="26" fill="#e9a08e"/>
+  <!-- брови и усы -->
+  <path d="M280 395 q30 -26 62 -8 M378 387 q32 -18 62 8" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M360 500 C330 480 280 485 250 520 C290 530 330 520 360 510 C390 520 430 530 470 520 C440 485 390 480 360 500 Z" fill="#fff"/>
+  <!-- шапка -->
+  <path d="M205 360 C215 200 300 150 360 150 C420 150 505 200 515 360 Z" fill="#c8102e"/>
+  <rect x="185" y="335" width="350" height="62" rx="31" fill="#fff"/>
+  <g fill="#9fd3f5"><path d="M360 205 l10 22 22 10 -22 10 -10 22 -10 -22 -22 -10 22 -10 Z"/></g>
+</svg>
