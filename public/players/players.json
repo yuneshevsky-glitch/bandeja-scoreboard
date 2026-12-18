@@ -453,14 +453,14 @@
   "id": "m-bal-ovchinnikov",
   "surname": "Овчинников",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-kalinin",
   "surname": "Калинин",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
@@ -483,14 +483,14 @@
   "id": "m-bal-khotenov",
   "surname": "Хотенов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-kuznetsov",
   "surname": "Кузнецов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
@@ -513,28 +513,28 @@
   "id": "m-bal-kasateev",
   "surname": "Касатеев",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-stepanov",
   "surname": "Степанов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-andreev",
   "surname": "Андреев",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-korolchuk",
   "surname": "Корольчук",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
@@ -557,14 +557,14 @@
   "id": "m-bal-karnadud",
   "surname": "Карнадуд",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-sultanovich",
   "surname": "Султанович",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
@@ -611,35 +611,36 @@
   "id": "m-bal-frolenkov",
   "surname": "Фроленков",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-kudertsev",
   "surname": "Кудерцев",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-zebelyan",
   "surname": "Зебелян",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-dzhanaev",
   "surname": "Джанаев",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
-  "source": "Финал BAL 2026"
+  "photo": "players/m-dzhanaev.jpg",
+  "source": "Финал BAL 2026",
+  "name": "Сослан"
  },
  {
   "id": "m-bal-khokhlov",
   "surname": "Хохлов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
@@ -693,14 +694,14 @@
   "id": "m-bal-sukhobrusov",
   "surname": "Сухобрусов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-zakharyaev",
   "surname": "Захаряев",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
@@ -722,56 +723,60 @@
   "id": "m-bal-mukharmetov",
   "surname": "Мухарметов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-gazinskiy",
   "surname": "Газинский",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
-  "source": "Финал BAL 2026"
+  "photo": "players/m-gazinskiy.jpg",
+  "source": "Финал BAL 2026",
+  "name": "Юрий"
  },
  {
   "id": "m-bal-kortava-dm",
-  "surname": "Кортава Дм.",
+  "surname": "Кортава",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
-  "source": "Финал BAL 2026"
+  "photo": "players/m-kortava-dm.jpg",
+  "source": "Финал BAL 2026",
+  "name": "Дмитрий"
  },
  {
   "id": "m-bal-kortava-dav",
-  "surname": "Кортава Дав.",
+  "surname": "Кортава",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
-  "source": "Финал BAL 2026"
+  "photo": "players/povar.jpg",
+  "source": "Финал BAL 2026",
+  "name": "Дав."
  },
  {
   "id": "m-bal-dzagoev",
   "surname": "Дзагоев",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
-  "source": "Финал BAL 2026"
+  "photo": "players/m-dzagoev.jpg",
+  "source": "Финал BAL 2026",
+  "name": "Алан"
  },
  {
   "id": "m-bal-schennikov",
   "surname": "Щенников",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-biryukov",
   "surname": "Бирюков",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-topchishvili",
   "surname": "Топчишвили",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
@@ -786,7 +791,7 @@
   "id": "m-bal-vinogradov",
   "surname": "Виноградов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
@@ -809,14 +814,14 @@
   "id": "m-bal-gunger",
   "surname": "Гунгер",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-baranchuk-al",
   "surname": "Баранчук",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026",
   "name": "Ал."
  },
@@ -824,98 +829,106 @@
   "id": "m-bal-kopylov",
   "surname": "Копылов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-kochoyan",
   "surname": "Кочоян",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-tyurin",
   "surname": "Тюрин",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-kutuzov",
   "surname": "Кутузов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-gabulov",
   "surname": "Габулов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-shatov",
   "surname": "Шатов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-leontev",
   "surname": "Леонтьев",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-koptelov",
   "surname": "Коптелов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-kozlov",
   "surname": "Козлов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-rusov",
   "surname": "Русов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-pavlov",
   "surname": "Павлов",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-gudoshnikov",
   "surname": "Гудошников",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-shkarin",
   "surname": "Шкарин",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
   "source": "Финал BAL 2026"
  },
  {
   "id": "m-bal-polschikov",
   "surname": "Польщиков",
   "gender": "m",
-  "photo": "players/ded-moroz.svg",
+  "photo": "players/povar.jpg",
+  "source": "Финал BAL 2026"
+ },
+ {
+  "id": "m-vasin",
+  "surname": "Васин",
+  "name": "Виктор",
+  "gender": "m",
+  "photo": "players/m-vasin.jpg",
   "source": "Финал BAL 2026"
  }
 ]
