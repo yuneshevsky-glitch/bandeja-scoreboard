@@ -45,7 +45,7 @@
     if (!grid) return;
 
     var html = '';
-    for (var i = 1; i <= 8; i++) {
+    for (var i = 1; i <= 10; i++) {
       var court = courtsData[i];
       var state = court ? court.matchState : null;
       html += renderCard(i, state);

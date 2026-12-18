@@ -10,7 +10,8 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || '1234';
 const DATA_DIR = path.join(__dirname, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'state.json');
-const NUM_COURTS = 8;
+// На Финале 2026 – 10 кортов Lunda Padel Фили.
+const NUM_COURTS = 10;
 const MAX_HISTORY = 30;
 const SAVE_INTERVAL = 30000;
 // Отправка счёта в турнирный хаб (оттуда его берёт мини-эп BAL Final).
@@ -50,13 +51,23 @@ function withPlayers(state, source) {
   return next;
 }
 
+function emptyCourt() {
+  return {
+    settings: { format: 'A', teamA: '', teamB: '', server: 'A', deuceMode: 'advantage', ...EMPTY_PLAYERS() },
+    matchState: withPlayers(ScoreEngine.createMatch()),
+    history: []
+  };
+}
+
 function initCourts() {
+  for (let i = 1; i <= NUM_COURTS; i++) courts[i] = emptyCourt();
+}
+
+// В сохранённом состоянии может быть меньше кортов (раньше их было 8) – добавляем пустые.
+function ensureCourts() {
   for (let i = 1; i <= NUM_COURTS; i++) {
-    courts[i] = {
-      settings: { format: 'A', teamA: '', teamB: '', server: 'A', deuceMode: 'advantage', ...EMPTY_PLAYERS() },
-      matchState: withPlayers(ScoreEngine.createMatch()),
-      history: []
-    };
+    if (!courts[i] || !courts[i].matchState) courts[i] = emptyCourt();
+    if (!Array.isArray(courts[i].history)) courts[i].history = [];
   }
 }
 
@@ -68,6 +79,7 @@ function loadState() {
         courts = data.courts;
         if (data.eventInfo) eventInfo = data.eventInfo;
         for (const id of Object.keys(courts)) withPlayers(courts[id].matchState);
+        ensureCourts();
         console.log('State restored from', STATE_FILE);
         return;
       }
