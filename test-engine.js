@@ -142,6 +142,52 @@ test('golden point: 40:40 → next point wins', () => {
   assert.strictEqual(m.pointA, 0);
 });
 
+// === STAR POINT ===
+console.log('\n--- Star Point ---');
+
+function toDeuce(m) {
+  m = SE.scorePoint(m, 'A'); m = SE.scorePoint(m, 'A'); m = SE.scorePoint(m, 'A');
+  m = SE.scorePoint(m, 'B'); m = SE.scorePoint(m, 'B'); m = SE.scorePoint(m, 'B');
+  return m;
+}
+
+test('star point: first 40:40 plays advantage', () => {
+  let m = toDeuce(SE.startMatch(SE.createMatch({ deuceMode: 'star' })));
+  assert.strictEqual(SE.getDisplayScore(m).keyMoment, null);
+  m = SE.scorePoint(m, 'A');
+  assert.strictEqual(m.isAdvantage, 'A');
+  m = SE.scorePoint(m, 'A');
+  assert.strictEqual(m.sets[0].gamesA, 1);
+});
+
+test('star point: second deuce → decisive point', () => {
+  let m = toDeuce(SE.startMatch(SE.createMatch({ deuceMode: 'star' })));
+  m = SE.scorePoint(m, 'A'); // AD A
+  m = SE.scorePoint(m, 'B'); // ровно снова
+  assert.strictEqual(m.isDeuce, true);
+  assert.strictEqual(SE.getDisplayScore(m).keyMoment.type === 'goldenPoint' || SE.getDisplayScore(m).keyMoment.type === 'setPoint', true);
+  m = SE.scorePoint(m, 'B'); // решающее очко
+  assert.strictEqual(m.sets[0].gamesB, 1);
+  assert.strictEqual(m.isAdvantage, null);
+});
+
+test('star point: counter resets in the next game', () => {
+  let m = toDeuce(SE.startMatch(SE.createMatch({ deuceMode: 'star' })));
+  m = SE.scorePoint(m, 'A'); m = SE.scorePoint(m, 'B'); m = SE.scorePoint(m, 'A'); // гейм A на решающем
+  assert.strictEqual(m.sets[0].gamesA, 1);
+  m = toDeuce(m);
+  m = SE.scorePoint(m, 'B');
+  assert.strictEqual(m.isAdvantage, 'B'); // в новом гейме снова «больше-меньше»
+});
+
+test('star point: mode can be switched on mid-match', () => {
+  let m = SE.startMatch(SE.createMatch({}));
+  m = SE.updateSettings(m, { deuceMode: 'star' });
+  m = toDeuce(m);
+  m = SE.scorePoint(m, 'A'); m = SE.scorePoint(m, 'B'); m = SE.scorePoint(m, 'B');
+  assert.strictEqual(m.sets[0].gamesB, 1);
+});
+
 // === SERVICE ROTATION ===
 console.log('\n--- Service Rotation ---');
 

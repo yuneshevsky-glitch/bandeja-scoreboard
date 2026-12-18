@@ -173,6 +173,15 @@
 
   // --- Ключевые моменты ---
 
+  // При 40:40 следующее очко решающее? «golden» – сразу; «star» (Star Point) –
+  // один раз играется «больше-меньше», при повторном «ровно» – решающее очко.
+  function isGoldenDeuce(state) {
+    var mode = state.config.deuceMode;
+    if (mode === 'golden') return true;
+    if (mode === 'star') return (state.advantagesPlayed || 0) >= 1;
+    return false;
+  }
+
   // Может ли команда взять гейм следующим очком.
   function canWinGameOnPoint(state, team) {
     var other = team === 'A' ? 'B' : 'A';
@@ -185,7 +194,7 @@
     }
 
     if (state.isAdvantage === team) return true;
-    if (mine === 40 && theirs === 40) return state.config.deuceMode === 'golden';
+    if (mine === 40 && theirs === 40) return isGoldenDeuce(state);
     return mine === 40 && theirs < 40;
   }
 
@@ -227,7 +236,7 @@
 
     if (!state.isTiebreak && !state.isSuperTiebreak &&
         state.pointA === 40 && state.pointB === 40 &&
-        state.config.deuceMode === 'golden') {
+        state.isAdvantage == null && isGoldenDeuce(state)) {
       return { type: 'goldenPoint', team: null };
     }
 
@@ -266,6 +275,7 @@
       isSuperTiebreak: false,
       isDeuce: false,
       isAdvantage: null,
+      advantagesPlayed: 0,
       gameNumber: 1,
       totalGamesPlayed: 0,
       tiebreakPointsPlayed: 0,
@@ -339,9 +349,10 @@
     }
 
     if (state[pKey] === 40 && state[pOther] === 40) {
-      if (config.deuceMode === 'golden') {
+      if (isGoldenDeuce(state)) {
         return winGame(state, team);
       }
+      state.advantagesPlayed = (state.advantagesPlayed || 0) + 1;
       state.isAdvantage = team;
       state.isDeuce = false;
       state.lastEvent = { type: 'advantage', team: team };
@@ -477,6 +488,7 @@
     state.pointB = 0;
     state.isDeuce = false;
     state.isAdvantage = null;
+    state.advantagesPlayed = 0;
     state.tiebreakPointsPlayed = 0;
   }
 

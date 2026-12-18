@@ -193,6 +193,8 @@
       html.push('<span class="text-danger">Супер-тай-брейк</span>');
     } else if (d.isTiebreak) {
       html.push('<span class="text-danger">Тай-брейк</span>');
+    } else if (d.isDeuce && d.keyMoment && d.keyMoment.type === 'goldenPoint') {
+      html.push('<span class="text-danger">Решающее очко</span>');
     } else if (d.isDeuce) {
       html.push('<span class="text-danger">Ровно</span>');
     }
@@ -361,6 +363,7 @@
         '      <select class="form-select" id="set-deuce">',
         '        <option value="advantage"' + (state.config.deuceMode === 'advantage' ? ' selected' : '') + '>Больше-меньше</option>',
         '        <option value="golden"' + (state.config.deuceMode === 'golden' ? ' selected' : '') + '>Решающее очко</option>',
+        '        <option value="star"' + (state.config.deuceMode === 'star' ? ' selected' : '') + '>Star Point</option>',
         '      </select>',
         '    </div>',
         '  </div>',
