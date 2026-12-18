@@ -312,104 +312,6 @@
     return name;
   }
 
-  // --- Матчи BAL из расписания финала ---
-  // Переключатель «BAL / Любой турнир» запоминается для каждого корта, по умолчанию BAL.
-  function tourMode() {
-    try { return localStorage.getItem('tour-mode-' + currentCourtId) === 'any' ? 'any' : 'bal'; } catch (e) { return 'bal'; }
-  }
-  function setTourMode(mode) {
-    try { localStorage.setItem('tour-mode-' + currentCourtId, mode); } catch (e) { /* ignore */ }
-  }
-
-  function normName(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\./g, '').trim(); }
-
-  // «Кортава Дм.» → игрок BAL с фамилией Кортава и именем на «Дм».
-  function findBalPlayer(token) {
-    var parts = String(token).trim().split(/\s+/);
-    var sur = normName(parts[0]);
-    var ini = parts[1] ? normName(parts[1]) : '';
-    var pool = Players.list.filter(function (p) { return p.bal && normName(p.surname) === sur; });
-    if (!pool.length) pool = Players.list.filter(function (p) { return normName(p.surname) === sur; });
-    if (ini && pool.length > 1) {
-      var byName = pool.filter(function (p) { return normName(p.name).indexOf(ini) === 0; });
-      if (byName.length) pool = byName;
-    }
-    return pool.length ? pool[0].id : null;
-  }
-
-  function pairPlayers(pair) {
-    var ids = String(pair || '').split('/').map(findBalPlayer);
-    return [ids[0] || null, ids[1] || null];
-  }
-
-  function matchLabel(m, withCourt) {
-    var head = (withCourt ? 'Корт ' + m.court + ' · ' : '') + m.start + ' · ' + m.id + ' · ' + m.round;
-    if (!m.a || !m.b) return head + ' — ' + m.aSlot + ' – ' + m.bSlot + ' · пары ещё не известны';
-    return (m.done ? '✓ ' : '') + head + ' — ' + m.a + ' – ' + m.b + (m.done ? ' (' + (m.score || 'сыгран') + ')' : '');
-  }
-
-  var balMatches = [];
-
-  function fillBalSelect(state) {
-    var sel = document.getElementById('set-bal-match');
-    var hint = document.getElementById('bal-match-hint');
-    if (!sel) return;
-    var court = String(currentCourtId);
-    balMatches.sort(function (x, y) { return x.start.localeCompare(y.start) || x.court - y.court; });
-    var own = balMatches.filter(function (m) { return String(m.court) === court; });
-    var other = balMatches.filter(function (m) { return String(m.court) !== court && m.a && m.b && !m.done; });
-    var current = state.hub && state.hub.matchId;
-    var next = own.filter(function (m) { return m.a && m.b && !m.done; })[0];
-    var chosen = current || (next ? next.id : '');
-    function opt(m, withCourt) {
-      var known = m.a && m.b;
-      return '<option value="' + escAttr(m.id) + '"' + (known ? '' : ' disabled') + (m.id === chosen ? ' selected' : '') + '>' + escHtml(matchLabel(m, withCourt)) + '</option>';
-    }
-    var html = '<option value="">— матч не выбран —</option>';
-    html += '<optgroup label="Корт ' + court + '">' + own.map(function (m) { return opt(m, false); }).join('') + '</optgroup>';
-    if (other.length) html += '<optgroup label="Другие корты">' + other.map(function (m) { return opt(m, true); }).join('') + '</optgroup>';
-    sel.innerHTML = html;
-    hint.textContent = own.length ? '' : 'На этом корте нет матчей BAL – выберите матч другого корта или «Любой турнир».';
-    // Новый матч без игроков – сразу подставляем ближайший матч корта.
-    var empty = !(state.playersA || []).concat(state.playersB || []).some(Boolean);
-    if (!current && chosen && empty && state.status === 'waiting') applyBalMatch(chosen);
-  }
-
-  function applyBalMatch(id) {
-    var m = balMatches.filter(function (x) { return x.id === id; })[0];
-    if (!m || !m.a || !m.b) return;
-    var a = pairPlayers(m.a), b = pairPlayers(m.b);
-    [['set-pa1', a[0]], ['set-pa2', a[1]], ['set-pb1', b[0]], ['set-pb2', b[1]]].forEach(function (x) {
-      var el = document.getElementById(x[0]);
-      if (el) el.value = x[1] || '';
-    });
-    // Если кого-то нет в базе игроков, пишем имя пары из расписания.
-    document.getElementById('set-team-a').value = a[0] && a[1] ? '' : m.a;
-    document.getElementById('set-team-b').value = b[0] && b[1] ? '' : m.b;
-  }
-
-  function loadBalMatches(state) {
-    var hint = document.getElementById('bal-match-hint');
-    fetch('/api/bal-matches', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        balMatches = Array.isArray(d.matches) ? d.matches : [];
-        if (!balMatches.length) throw new Error('empty');
-        fillBalSelect(state);
-      })
-      .catch(function () {
-        if (hint) hint.textContent = 'Не удалось загрузить расписание из хаба – выберите игроков вручную.';
-        var sel = document.getElementById('set-bal-match');
-        if (sel) sel.innerHTML = '<option value="">— расписание недоступно —</option>';
-      });
-  }
-
-  function readHub() {
-    if (tourMode() !== 'bal') return null;
-    var sel = document.getElementById('set-bal-match');
-    return sel && sel.value ? { matchId: sel.value } : null;
-  }
-
   function openSettingsModal() {
     var modal = document.getElementById('settings-modal');
     if (!modal) return;
@@ -422,15 +324,6 @@
       '  <div class="modal-title">',
       '    <span>Матч</span>',
       '    <button class="modal-close" id="modal-close">&times;</button>',
-      '  </div>',
-      '  <div class="tour-switch" role="group" aria-label="Турнир">',
-      '    <button type="button" class="tour-btn" data-mode="bal">BAL</button>',
-      '    <button type="button" class="tour-btn" data-mode="any">Любой турнир</button>',
-      '  </div>',
-      '  <div class="form-group" id="bal-match-group">',
-      '    <label class="form-label">Матч из расписания</label>',
-      '    <select class="form-select" id="set-bal-match"><option value="">Загрузка расписания…</option></select>',
-      '    <div class="form-hint" id="bal-match-hint"></div>',
       '  </div>',
       '  <fieldset class="team-fieldset">',
       '    <legend>Пара A</legend>',
@@ -493,23 +386,6 @@
 
     modal.classList.remove('hidden');
 
-    function showMode(mode) {
-      Array.prototype.forEach.call(modal.querySelectorAll('.tour-btn'), function (b) {
-        b.classList.toggle('active', b.getAttribute('data-mode') === mode);
-      });
-      document.getElementById('bal-match-group').classList.toggle('hidden', mode !== 'bal');
-    }
-    Array.prototype.forEach.call(modal.querySelectorAll('.tour-btn'), function (b) {
-      b.addEventListener('click', function () {
-        var mode = b.getAttribute('data-mode');
-        setTourMode(mode);
-        showMode(mode);
-      });
-    });
-    showMode(tourMode());
-    document.getElementById('set-bal-match').addEventListener('change', function (e) { applyBalMatch(e.target.value); });
-    loadBalMatches(state);
-
     document.getElementById('modal-close').addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) {
       if (e.target === modal) closeModal();
@@ -529,7 +405,6 @@
           playersA: players.playersA,
           playersB: players.playersB,
           servingPlayer: { A: 0, B: 0 },
-          hub: readHub(),
           format: format,
           deuceMode: deuce,
           server: server
@@ -548,8 +423,7 @@
           teamA: names.teamA,
           teamB: names.teamB,
           playersA: players.playersA,
-          playersB: players.playersB,
-          hub: readHub()
+          playersB: players.playersB
         });
         closeModal();
       });
