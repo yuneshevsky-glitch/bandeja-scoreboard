@@ -4,9 +4,7 @@
 
 | Файл | Игрок | Источник | Автор | Лицензия |
 |---|---|---|---|---|
-| m-dzhanaev.jpg | Сослан Джанаев | [Soslan_Dzhanayev_2019.jpg](https://commons.wikimedia.org/wiki/File:Soslan_Dzhanayev_2019.jpg) | Анна Нэсси | CC BY-SA 3.0 |
 | m-dzagoev.jpg | Алан Дзагоев | [CSKA-RM18_(14).jpg](https://commons.wikimedia.org/wiki/File:CSKA-RM18_(14).jpg) | Антон Зайцев | CC BY-SA 3.0 |
-| m-vasin.jpg | Виктор Васин | [Viktor_Vasin_2021.jpg](https://commons.wikimedia.org/wiki/File:Viktor_Vasin_2021.jpg) | Антон Зайцев | CC BY-SA 3.0 |
 | m-kortava-dm.jpg | Дмитрий Кортава | [Dmitri_Kortava.jpg](https://commons.wikimedia.org/wiki/File:Dmitri_Kortava.jpg) | Едим спорт | CC BY 3.0 |
 | m-shchennikov.jpg | Георгий Щенников | [Georgi_Shchennikov_2014.jpg](https://commons.wikimedia.org/wiki/File:Georgi_Shchennikov_2014.jpg) | Дмитрий Садовников | CC BY-SA 3.0 |
 | m-shatov.jpg | Олег Шатов | [Oleg_Shatov_2022.jpg](https://commons.wikimedia.org/wiki/File:Oleg_Shatov_2022.jpg) | Кирилл Венедиктов | CC BY-SA 3.0 |
@@ -19,3 +17,5 @@
 
 `m-gazinskiy.jpg` – Юрий Газинский, фото прислал организатор.
 `m-gabulov.jpg` – Владимир Габулов, фото прислал организатор.
+`m-vasin.jpg` – Виктор Васин, фото прислал организатор.
+`m-dzhanaev.jpg` – Сослан Джанаев, фото прислал организатор.
