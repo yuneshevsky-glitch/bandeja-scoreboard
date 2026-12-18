@@ -14,6 +14,7 @@
       '<div class="dashboard' + (vip ? ' is-vip' : '') + '">',
       '  <div class="dashboard-header">',
       '    <h1 class="dashboard-title"><img src="brand/bal-sign.svg" alt="BAL"> Табло <span>кортов</span></h1>',
+      vip ? qrBlock('vip-qrs-header') : '',
       '    <div class="dashboard-nav">',
       '      <label class="vip-toggle" title="Спрятать кнопки – для ТВ в ВИП-зоне">',
       '        <input type="checkbox" id="vip-toggle"' + (vip ? ' checked' : '') + '>',
@@ -61,6 +62,8 @@
       var state = court ? court.matchState : null;
       html += renderCard(i, state);
     }
+    // На экране в 4 колонки в третьем ряду два пустых места – туда крупные QR-коды.
+    if (isVip()) html += '<div class="court-card vip-qr-card">' + qrItem(QR[0]) + '</div><div class="court-card vip-qr-card">' + qrItem(QR[1]) + '</div>';
     grid.innerHTML = html;
     if (isVip()) fitNames(grid);
 
@@ -131,6 +134,21 @@
   }
 
   function isVip() { return location.hash === '#/vip'; }
+
+  // QR-коды трансляций для гостей ВИП-зоны.
+  var QR = [
+    { img: 'img/qr-vk-video.svg', title: 'Видеотрансляция', sub: 'VK Видео' },
+    { img: 'img/qr-telegram.svg', title: 'Текстовая трансляция', sub: 'Телеграм-канал' }
+  ];
+
+  function qrItem(q) {
+    return '<div class="vip-qr"><img src="' + q.img + '" alt="QR-код: ' + q.title + '">' +
+      '<div class="vip-qr-text"><div class="vip-qr-title">' + q.title + '</div><div class="vip-qr-sub">' + q.sub + '</div></div></div>';
+  }
+
+  function qrBlock(cls) {
+    return '<div class="vip-qrs ' + cls + '">' + QR.map(qrItem).join('') + '</div>';
+  }
 
   // ВИП-режим: длинная фамилия уменьшается, пока не поместится в карточку целиком.
   function fitNames(grid) {
