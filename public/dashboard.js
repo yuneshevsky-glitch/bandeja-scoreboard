@@ -8,17 +8,28 @@
   var courtsData = {};
 
   Dashboard.render = function (container, socket) {
+    // Режим ВИП-зоны (#/vip): только счёт всех кортов, без кнопок – для ТВ у гостей.
+    var vip = location.hash === '#/vip';
     container.innerHTML = [
-      '<div class="dashboard">',
+      '<div class="dashboard' + (vip ? ' is-vip' : '') + '">',
       '  <div class="dashboard-header">',
       '    <h1 class="dashboard-title"><img src="brand/bal-sign.svg" alt="BAL"> Табло <span>кортов</span></h1>',
       '    <div class="dashboard-nav">',
-      '      <a href="#/admin" class="btn btn-sm">Админка</a>',
+      '      <label class="vip-toggle" title="Спрятать кнопки – для ТВ в ВИП-зоне">',
+      '        <input type="checkbox" id="vip-toggle"' + (vip ? ' checked' : '') + '>',
+      '        <span class="vip-track"><span class="vip-knob"></span></span>',
+      '        <span class="vip-label">Без кнопок</span>',
+      '      </label>',
+      '      <a href="#/admin" class="btn btn-sm dashboard-admin">Админка</a>',
       '    </div>',
       '  </div>',
       '  <div class="courts-grid" id="courts-grid"></div>',
       '</div>'
     ].join('\n');
+
+    document.getElementById('vip-toggle').addEventListener('change', function (e) {
+      location.hash = e.target.checked ? '#/vip' : '#/';
+    });
 
     socket.emit('get-all-courts');
     // После обрыва связи забираем актуальное состояние всех кортов.
@@ -54,6 +65,7 @@
 
     grid.querySelectorAll('.court-card').forEach(function (card) {
       var courtId = card.dataset.court;
+      if (!card.querySelector('.btn-display')) return;
       card.querySelector('.btn-display').addEventListener('click', function (e) {
         e.stopPropagation();
         location.hash = '#/court/' + courtId + '/display';
@@ -98,21 +110,33 @@
       '  </div>',
       '  <div class="court-teams">',
       '    <div class="court-team-row">',
-      '      <span class="court-team-name' + emptyA + '">' + escHtml(teamA) + '</span>',
+      '      <span class="court-team-name' + emptyA + '">' + teamHtml(teamA) + '</span>',
       '      <div class="court-team-sets">' + setsHtml + '</div>',
       '    </div>',
       '    <div class="court-team-row">',
-      '      <span class="court-team-name' + emptyB + '">' + escHtml(teamB) + '</span>',
+      '      <span class="court-team-name' + emptyB + '">' + teamHtml(teamB) + '</span>',
       '      <div class="court-team-sets">' + setsHtmlB + '</div>',
       '    </div>',
       '  </div>',
-      '  <div class="court-card-actions">',
-      '    <button class="btn btn-sm btn-display">ТВ-экран</button>',
-      '    <button class="btn btn-sm btn-accent btn-control">Пульт судьи</button>',
-      '  </div>',
-      '  <a class="court-stream-link" href="#/court/' + courtId + '/stream" title="Источник «Браузер» в OBS, 1920×1080">Счёт для трансляции (OBS) ↗</a>',
+      isVip() ? '' : [
+        '  <div class="court-card-actions">',
+        '    <button class="btn btn-sm btn-display">ТВ-экран</button>',
+        '    <button class="btn btn-sm btn-accent btn-control">Пульт судьи</button>',
+        '  </div>',
+        '  <a class="court-stream-link" href="#/court/' + courtId + '/stream" title="Источник «Браузер» в OBS, 1920×1080">Счёт для трансляции (OBS) ↗</a>'
+      ].join('\n'),
       '</div>'
     ].join('\n');
+  }
+
+  function isVip() { return location.hash === '#/vip'; }
+
+  // В ВИП-режиме каждый игрок пары – на своей строке, чтобы фамилии не обрезались.
+  function teamHtml(name) {
+    if (!isVip()) return escHtml(name);
+    return String(name).split('/').map(function (p) {
+      return '<span class="court-player">' + escHtml(p.trim()) + '</span>';
+    }).join('');
   }
 
   function formatStatus(s) {
