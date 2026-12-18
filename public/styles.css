@@ -714,3 +714,10 @@ body.is-stream::before { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Пульт: переключатель «BAL / Любой турнир» и выбор матча из расписания */
+.tour-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 14px; background: var(--paper-2); border-radius: 12px; }
+.tour-btn { border: 0; border-radius: 9px; padding: 10px 12px; background: transparent; color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer; }
+.tour-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.form-hint { margin-top: 6px; font-size: 13px; color: var(--ink-2); }
+.form-hint:empty { display: none; }
